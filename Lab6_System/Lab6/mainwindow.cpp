@@ -290,17 +290,6 @@ void MainWindow::on_uploadFile_triggered()
     }
 
 bool MainWindow::sendToObject2(MatrixParams params) {
-    EnumWindows([](HWND hwnd, LPARAM) -> BOOL {
-        if (IsWindowVisible(hwnd)) {
-            wchar_t title[256];
-            GetWindowTextW(hwnd, title, 256);
-            QString t = QString::fromWCharArray(title);
-            if (!t.isEmpty()) {
-                qDebug() << "Окно:" << t;
-            }
-        }
-        return TRUE;
-    }, 0);
     HWND hwnd = FindWindowW(nullptr, L"Object2");
          if(hwnd == nullptr) {
             QString filePath = QCoreApplication::applicationDirPath() + "/../Object2/Object2.exe";
